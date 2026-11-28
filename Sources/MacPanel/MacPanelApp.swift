@@ -18,6 +18,18 @@ struct MacPanelApp: App {
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
+        // Hand the fan back to automatic before the Mac sleeps, so the last manual
+        // target is not left in the SMC across sleep.
+        NSWorkspace.shared.notificationCenter.addObserver(
+            self,
+            selector: #selector(systemWillSleep),
+            name: NSWorkspace.willSleepNotification,
+            object: nil
+        )
+    }
+
+    @MainActor @objc private func systemWillSleep() {
+        FanModel.shared.setAuto(id: nil)
     }
 
     func applicationWillTerminate(_ notification: Notification) {

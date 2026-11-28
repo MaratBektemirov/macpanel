@@ -2,6 +2,8 @@
 
 A minimalist menu-bar app for Apple silicon: core temperatures, and fan speed on a tachometer drawn like a BMW dial.
 
+![MacPanel](https://raw.githubusercontent.com/MaratBektemirov/macpanel/master/screen.png)
+
 ## Build
 
 Needs **macOS 14 or later** on Apple silicon, and **Xcode 16 or later** (Swift 6). The package declares `swift-tools-version: 6.0`. No Homebrew packages and no extra libraries. This tree was built with Xcode 26.6 and Swift 6.3.3.
